@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bkgsgplmdrdk4"]
+
+[ext_resource type="Texture2D" uid="uid://b6sod08b7rhpf" path="res://assets/arts/Ball.png" id="1_7s4qf"]
+[ext_resource type="Script" uid="uid://bh2s8a2hamj04" path="res://scenes/ball.gd" id="1_cxlvu"]
+[ext_resource type="AudioStream" uid="uid://7qjhblpwrfub" path="res://assets/sounds/610280__brickdeveloper171__retro-hit-sound.wav" id="3_f7cbr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cxlvu"]
+radius = 15.524175
+
+[node name="Ball" type="RigidBody2D" unique_id=1831979352]
+collision_layer = 3
+collision_mask = 11
+custom_integrator = true
+contact_monitor = true
+max_contacts_reported = 5
+script = ExtResource("1_cxlvu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=442902205]
+shape = SubResource("CircleShape2D_cxlvu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1096096627]
+texture = ExtResource("1_7s4qf")
+
+[node name="HitEffect" type="AudioStreamPlayer" parent="." unique_id=1379015675]
+stream = ExtResource("3_f7cbr")
+volume_db = -20.0

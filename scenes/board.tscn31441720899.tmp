@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bqi1q0mbjdu1i"]
+
+[ext_resource type="Texture2D" uid="uid://t887hj63lmw2" path="res://assets/arts/Board.png" id="1_p0ybc"]
+[ext_resource type="Script" uid="uid://dgwj50uvpcy7b" path="res://scenes/board.gd" id="1_psm7c"]
+[ext_resource type="PackedScene" uid="uid://bkgsgplmdrdk4" path="res://scenes/ball.tscn" id="4_dxjtj"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fv4ni"]
+distance = -649.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_nglv8"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dxjtj"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dun80"]
+normal = Vector2(-1, 0)
+
+[node name="Main" type="Node" unique_id=1370068557]
+script = ExtResource("1_psm7c")
+
+[node name="Board" type="TextureRect" parent="." unique_id=868674203]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_p0ybc")
+
+[node name="Camera2D" type="Camera2D" parent="Board" unique_id=1104906114]
+
+[node name="Ball" parent="Board" unique_id=1831979352 instance=ExtResource("4_dxjtj")]
+position = Vector2(574, 324)
+
+[node name="Area2D" type="StaticBody2D" parent="Board" unique_id=1569430554]
+metadata/_edit_lock_ = true
+
+[node name="Floor" type="CollisionShape2D" parent="Board/Area2D" unique_id=1685801225]
+position = Vector2(0, -1)
+shape = SubResource("WorldBoundaryShape2D_fv4ni")
+metadata/_edit_lock_ = true
+
+[node name="Ceiling" type="CollisionShape2D" parent="Board/Area2D" unique_id=1889058001]
+shape = SubResource("WorldBoundaryShape2D_nglv8")
+one_way_collision_margin = 0.0
+metadata/_edit_lock_ = true
+
+[node name="LeftWall" type="CollisionShape2D" parent="Board/Area2D" unique_id=2121114382]
+position = Vector2(0, -1)
+shape = SubResource("WorldBoundaryShape2D_dxjtj")
+metadata/_edit_lock_ = true
+
+[node name="RightWall" type="CollisionShape2D" parent="Board/Area2D" unique_id=964440089]
+position = Vector2(1152, 29)
+shape = SubResource("WorldBoundaryShape2D_dun80")
+metadata/_edit_lock_ = true

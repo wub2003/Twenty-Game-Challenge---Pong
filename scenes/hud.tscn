@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://bmed41fkbopnt"]
+
+[ext_resource type="Script" uid="uid://b0brhoy03ctsb" path="res://scenes/hud.gd" id="1_ahhtf"]
+[ext_resource type="AudioStream" uid="uid://cd5khcanxrnnb" path="res://assets/sounds/150207__pumodi__countdown-1.mp3" id="2_5ysmq"]
+[ext_resource type="AudioStream" uid="uid://vmc3xyafytky" path="res://assets/sounds/566176__njjjjjjjjjjjjjjjjjjjjjjjj__flicking-a-switch.wav" id="2_oo0fn"]
+
+[sub_resource type="Theme" id="Theme_oo0fn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ysmq"]
+bg_color = Color(1, 0.5058824, 0, 0.7411765)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6fi6k"]
+bg_color = Color(0.40784314, 0.27450982, 1, 0.69803923)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="Animation" id="Animation_ahhtf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Countdown:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["3"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Countdown:theme_override_font_sizes/font_size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [16]
+}
+
+[sub_resource type="Animation" id="Animation_oo0fn"]
+resource_name = "countdown"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Countdown:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": ["3", "2", "1", "GO", ""]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Countdown:theme_override_font_sizes/font_size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.0001, 2, 2.0001, 3, 3.0001, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [48, 24, 48, 16, 48, 16, 48, 60]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5ysmq"]
+_data = {
+&"RESET": SubResource("Animation_ahhtf"),
+&"countdown": SubResource("Animation_oo0fn")
+}
+
+[node name="HUD" type="CanvasLayer" unique_id=1941528691]
+script = ExtResource("1_ahhtf")
+
+[node name="Menu" type="Control" parent="." unique_id=665615148]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="2P" type="Button" parent="Menu" unique_id=1891662362]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6545139
+anchor_top = 0.6157407
+anchor_right = 0.83292365
+anchor_bottom = 0.72021
+offset_right = 0.47192383
+offset_bottom = 0.30395508
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_oo0fn")
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_5ysmq")
+text = "2 Players
+"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="1P" type="Button" parent="Menu" unique_id=1787764323]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1857639
+anchor_top = 0.6157407
+anchor_right = 0.36417368
+anchor_bottom = 0.72021
+offset_right = 0.47192383
+offset_bottom = 0.30395508
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_oo0fn")
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_6fi6k")
+text = "1 Player
+"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Menu" unique_id=47132715]
+layout_mode = 0
+offset_top = 61.0
+offset_right = 1152.0
+offset_bottom = 187.0
+theme_override_font_sizes/font_size = 48
+text = "Pong!
+"
+horizontal_alignment = 1
+
+[node name="InGame" type="Control" parent="." unique_id=1159346790]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HomeScore" type="Label" parent="InGame" unique_id=1945945394]
+layout_mode = 0
+offset_left = 576.0
+offset_right = 1152.0
+offset_bottom = 61.0
+size_flags_horizontal = 6
+theme_override_colors/font_color = Color(1, 0.6431373, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 1
+
+[node name="AwayScore" type="Label" parent="InGame" unique_id=1147978917]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_right = 536.0
+offset_bottom = 61.0
+grow_horizontal = 0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.42352942, 0.4862745, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 1
+
+[node name="Countdown" type="Label" parent="InGame" unique_id=390554024]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 1132.0
+offset_bottom = 628.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="CountdownPlayer" type="AnimationPlayer" parent="InGame" unique_id=115733461]
+libraries/ = SubResource("AnimationLibrary_5ysmq")
+
+[node name="CountdownSoundEffect" type="AudioStreamPlayer" parent="." unique_id=1281916858]
+stream = ExtResource("2_5ysmq")
+
+[node name="ClickEffect" type="AudioStreamPlayer" parent="." unique_id=919011550]
+stream = ExtResource("2_oo0fn")
+
+[connection signal="pressed" from="Menu/2P" to="." method="_on_2p_pressed"]
+[connection signal="pressed" from="Menu/1P" to="." method="_on_1p_pressed"]
+[connection signal="animation_finished" from="InGame/CountdownPlayer" to="." method="_on_countdown_player_animation_finished"]
